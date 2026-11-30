@@ -40,7 +40,10 @@ E0 and E1 start from the same pretrained checkpoint. The change from 640 to 960 
 
 ### 3.1 Resume After a Colab Disconnect
 
-If Colab starts a new runtime, reinstall the pinned Ultralytics version, mount Drive, and rerun data preparation. Use the relevant snippet under **Optional Recovery After a Runtime Reset** in the notebook. To continue an interrupted training run, set `last_checkpoint` to that run's `weights/last.pt` and use `resume=True`.
+
+In a fresh Colab session, run the notebook one cell at a time. If the 960-pixel training run finishes normally, skip the recovery cell that contains `YOLO(str(last_checkpoint))` and continue to the validation comparison.
+
+If Colab disconnects during training, reconnect to a GPU, mount Google Drive, and rerun data preparation if the temporary files are gone. Set `last_checkpoint` to the path of the interrupted run's `weights/last.pt` on Google Drive, then run the recovery cell to continue training.
 
 ## 4. Results and Analysis
 
