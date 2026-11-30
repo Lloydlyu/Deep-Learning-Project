@@ -186,3 +186,9 @@ The final file, `E1_yolo26n_960_test_challenge.zip`, was saved in `MyDrive/CMPE4
 
 
 I reopened the saved ZIP from Google Drive and checked that it contained exactly 1,580 result files at the archive root. Every filename matched a challenge image, and none of the files were empty. The notebook also checked every row for eight fields, valid box coordinates and dimensions, confidence scores in descending order, and class IDs in the expected range. The run ended with `Submission ZIP check passed.`
+
+## Conclusion and Limitations
+
+Of the changes I tested, increasing the input size had the largest effect. The YOLO26n baseline at 640 pixels reached 17.82% mAP50–95 on validation and 15.15% on test-dev. At the same input size, YOLOv10n scored 17.35% and 14.66%, respectively. The gap between the two versions was small. When I increased the YOLO26n input size to 960 pixels, mAP50–95 rose to 24.95% on validation and 20.26% on test-dev.
+
+I chose YOLO26n at 960 pixels for the test-challenge because it had the highest validation mAP50–95. The test-dev results also showed a gain in recall, from 30.52% to 37.32%. The larger input took about 1.3 more hours to train, and inference time increased from 2.8 to 4.9 ms per image in my batched Colab T4 evaluation. I considered that extra cost worthwhile because the improvement appeared on both splits.
