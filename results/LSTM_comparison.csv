@@ -1,8 +1,0 @@
-experiment,lstm_units,lstm_layers,learning_rate,parameters,epochs_run,best_epoch,best_val_mse,output_dropout,optimizer
-lower_learning_rate,32,1,0.0005,5153,10,10,0.111362911760807,0.0,adam
-stacked_lstm,32,2,0.001,13473,10,10,0.1241565123200416,0.0,adam
-output_dropout,32,1,0.001,5153,10,10,0.1242183521389961,0.2,adam
-higher_learning_rate,32,1,0.002,5153,10,10,0.1253316551446914,0.0,adam
-baseline,32,1,0.001,5153,10,10,0.1316552460193634,0.0,adam
-three_layer_lstm,32,3,0.001,21793,10,9,0.1323810517787933,0.0,adam
-larger_lstm,64,1,0.001,18497,6,1,0.1522638648748397,0.0,adam
