@@ -36,7 +36,7 @@ After training, I loaded the saved `best.pt` checkpoint and evaluated it on all 
 | --- | ---: | ---: | ---: | ---: |
 | YOLO26n at 640 | 42.86% | 33.48% | 32.12% | 17.82% |
 
-[Saved validation metrics](results/E0_yolo26n_640/val_evaluation/val_metrics.csv)
+[Saved validation metrics](results/E0_yolo26n_640/val_metrics.csv)
 
 
 ## Part II – Loss Curve and Fitting Analysis
