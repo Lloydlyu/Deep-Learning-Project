@@ -91,7 +91,7 @@ The challenge labels are unavailable publicly. The tables above report Ultralyti
 
 | Path | Contents |
 | --- | --- |
-| [yolo_project.ipynb](yolo_project.ipynb) | Source code for preprocessing, training, evaluation, and Challenge export |
+| [yolo_project.ipynb](notebook/yolo_project.ipynb) | Source code for preprocessing, training, evaluation, and Challenge export |
 | [results/](results/) | Run configurations, epoch logs, comparison tables, per-class results, timing, and figures |
 | `README.md` | Project overview, reproduction instructions, and experiment analysis |
 
