@@ -1,4 +1,4 @@
-# CMPE 401 Project
+# Time Series Modelling with Deep Learning: Classification using Transformer and Forecasting using LSTM
 ## 1. Project Objective
 
 In this project, I reproduced and benchmarked two time-series models from the official Keras examples. The first uses a Transformer to classify automotive engine sensor signals. The second uses a Long Short-Term Memory network (LSTM) to forecast temperature from historical weather observations. The Transformer assigns one class to a complete recording, while the LSTM predicts a future temperature from a window of past observations.
