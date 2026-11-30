@@ -1,0 +1,4 @@
+experiment,imgsz,preprocess_ms_per_image,inference_ms_per_image,postprocess_ms_per_image
+E0_yolo26n_640,640,0.9,2.8,3.0
+E1_yolo26n_960,960,1.9,4.9,2.7
+E2_yolov10n_640,640,0.9,2.7,2.8
