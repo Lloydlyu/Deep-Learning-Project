@@ -31,7 +31,7 @@ E0 and E1 start from the same pretrained checkpoint. The change from 640 to 960 
 
 ## 3. Reproduce the Experiments in Google Colab
 
-1. Open [yolo_project.ipynb](yolo_project.ipynb) in [Google Colab](https://colab.research.google.com/). Select an NVIDIA GPU under **Runtime → Change runtime type**. Run the GPU check and the setup cell that installs `ultralytics==8.4.220`.
+1. Open [yolo_project.ipynb](notebook/yolo_project.ipynb) in [Google Colab](https://colab.research.google.com/). Select an NVIDIA GPU under **Runtime → Change runtime type**. Run the GPU check and the setup cell that installs `ultralytics==8.4.220`.
 2. Download `VisDrone2019-DET-train.zip`, `VisDrone2019-DET-val.zip`, `VisDrone2019-DET-test-dev.zip`, and `VisDrone2019-DET-test-challenge.zip` from the [official VisDrone repository](https://github.com/VisDrone/VisDrone-Dataset). Put the archives in the same Google Drive folder. Edit `dataset_dir` in **Connect Google Drive** to match that folder.
 3. Run the data preparation sections through `Dataset configuration check passed.` The notebook extracts the archives to Colab's temporary disk and generates `/content/visdrone/yolo/data.yaml`.
 4. Run the GPU smoke test, then train and evaluate E0, E1, and E2 in order. The notebook saves each experiment's configuration, epoch log, and `best.pt` under `MyDrive/CMPE401/runs/`.
