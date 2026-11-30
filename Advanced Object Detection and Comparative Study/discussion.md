@@ -172,3 +172,17 @@ YOLO26n had fewer parameters at the start of training and produced a smaller che
 ### Conclusion
 
 At 640 pixels, I would choose YOLO26n for this dataset because it scored slightly higher on both splits and had a smaller saved checkpoint. Across my experiments, increasing the resolution from 640 to 960 had a larger effect on detection accuracy than changing the YOLO version at 640. That was the more useful improvement for my final model.
+
+## Optional – Test-Challenge
+
+
+I chose YOLO26n at 960 pixels (`E1_yolo26n_960`) because it had the highest validation mAP50–95 of the three runs. It scored 24.95%, compared with 17.82% for YOLO26n at 640 and 17.35% for YOLOv10n at 640. On test-dev, raising the resolution also improved recall from 30.52% to 37.32%. I used the validation scores to select the model, then loaded its saved `best.pt` for challenge inference. [Resolution comparison](results/val_resolution_comparison.csv) · [Version comparison](results/val_model_comparison_640.csv) · [Test-dev results](results/test_dev_comparison.csv)
+
+
+I ran the selected checkpoint on all 1,580 test-challenge images at 960 pixels. For each image, the notebook created a `.txt` file with the same base name as the image and placed it at the root of the ZIP. I converted each predicted box to pixel coordinates in VisDrone's format and mapped the model's class IDs from `0–9` to `1–10`. Each row has eight comma-separated fields in this order:
+
+
+The final file, `E1_yolo26n_960_test_challenge.zip`, was saved in `MyDrive/CMPE401/submissions/`. [Export code in the Colab notebook](yolo_project.ipynb)
+
+
+I reopened the saved ZIP from Google Drive and checked that it contained exactly 1,580 result files at the archive root. Every filename matched a challenge image, and none of the files were empty. The notebook also checked every row for eight fields, valid box coordinates and dimensions, confidence scores in descending order, and class IDs in the expected range. The run ended with `Submission ZIP check passed.`
