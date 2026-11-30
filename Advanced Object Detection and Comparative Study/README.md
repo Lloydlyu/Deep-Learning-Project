@@ -97,5 +97,6 @@ The challenge labels are unavailable publicly. The tables above report Ultralyti
 | [yolo_project.ipynb](notebook/yolo_project.ipynb) | Source code for preprocessing, training, evaluation, and Challenge export |
 | [results/](results/) | Run configurations, epoch logs, comparison tables, per-class results, timing, and figures |
 | `README.md` | Project overview, reproduction instructions, and experiment analysis |
+| `discussion.md` | discussion on tasks and results from project instruction PDF  |
 
 The Colab steps reproduce the trained checkpoints and save them to Google Drive. The original data is available from the [VisDrone maintainers](https://github.com/VisDrone/VisDrone-Dataset).
