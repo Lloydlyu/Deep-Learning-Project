@@ -139,14 +139,18 @@ The 960 run took about 1.3 hours longer. Its total combines both training sessio
 
 ### Follow-Up Experiment on Scale Augmentation
 
-After testing the 960-pixel input size, I ran a second experiment to see whether reducing random scaling during training could help the model detect small objects. I kept YOLO26n, the 960-pixel input size, and the same training setup. The only planned change was reducing `scale` from `0.50` in E1 to `0.25` in E3.
+### Follow-Up Experiment on Scale Augmentation
 
-| Test-dev experiment | Scale | Precision | Recall | mAP50 | mAP50–95 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| E1 – YOLO26n at 960 | 0.50 | 47.54% | 37.32% | 35.80% | 20.26% |
-| E3 – YOLO26n at 960 with reduced scaling | 0.25 | 46.50% | 37.31% | 34.89% | 19.83% |
+After testing the 960-pixel input size, I wanted to see whether reducing random scaling during training would help YOLO26n detect more small objects. I kept the same pretrained weights, input size, and training schedule. The only planned change was reducing `scale` from `0.50` in E1 to `0.25` in E3.
 
-I expected E3 to miss fewer objects because the narrower scaling range reduced how much small objects could shrink during training. On test-dev, recall was almost identical, while precision dropped by 1.04 percentage points and mAP50–95 dropped by 0.43 points. In this run, reducing the scaling range gave no clear benefit. The difference in mAP50–95 was small, and I trained each configuration once, so the result could vary across runs.
+| Split | Experiment | Scale | Precision | Recall | mAP50 | mAP50–95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Validation | E1 – YOLO26n at 960 | 0.50 | 52.97% | 41.48% | 42.65% | 24.95% |
+| Validation | E3 – YOLO26n at 960 | 0.25 | 53.26% | 40.80% | 42.05% | 24.72% |
+| Test-dev | E1 – YOLO26n at 960 | 0.50 | 47.54% | 37.32% | 35.80% | 20.26% |
+| Test-dev | E3 – YOLO26n at 960 | 0.25 | 46.50% | 37.31% | 34.89% | 19.83% |
+
+E3 had slightly higher precision on validation, but its recall was lower and its mAP50–95 dropped by 0.23 percentage points. On test-dev, recall was almost identical, while precision fell by 1.04 points and mAP50–95 fell by 0.43 points. The narrower scaling range did not produce the improvement in recall I expected. I kept E1 because it had the higher validation mAP50–95, which was my model selection metric.
 
 ### Confidence Threshold for E1 Predictions
 
@@ -201,16 +205,19 @@ At 640 pixels, I would choose YOLO26n for this dataset because it scored slightl
 ## Optional – Test-Challenge
 
 
-I chose YOLO26n at 960 pixels (`E1_yolo26n_960`) because it had the highest validation mAP50–95 of the three runs. It scored 24.95%, compared with 17.82% for YOLO26n at 640 and 17.35% for YOLOv10n at 640. On test-dev, raising the resolution also improved recall from 30.52% to 37.32%. I used the validation scores to select the model, then loaded its saved `best.pt` for challenge inference. [Resolution comparison](results/val_resolution_comparison.csv) · [Version comparison](results/val_model_comparison_640.csv) · [Test-dev results](results/test_dev_comparison.csv)
+I compared the `best.pt` checkpoints from all four runs on the same 548 VisDrone validation images. I used validation mAP50–95 to choose the final model for the test-challenge.
 
+| Experiment | Model | Input size | Validation mAP50–95 |
+| --- | --- | ---: | ---: |
+| E0 | YOLO26n baseline | 640 | 17.82% |
+| **E1** | **YOLO26n with `scale=0.50`** | **960** | **24.95%** |
+| E2 | YOLOv10n | 640 | 17.35% |
+| E3 | YOLO26n with `scale=0.25` | 960 | 24.72% |
 
-I ran the selected checkpoint on all 1,580 test-challenge images at 960 pixels. For each image, the notebook created a `.txt` file with the same base name as the image and placed it at the root of the ZIP. I converted each predicted box to pixel coordinates in VisDrone's format and mapped the model's class IDs from `0–9` to `1–10`. Each row has eight comma-separated fields in this order.
-
-
-I reopened the saved ZIP from Google Drive and checked that it contained exactly 1,580 result files at the archive root. Every filename matched a challenge image, and none of the files were empty. The notebook also checked every row for eight fields, valid box coordinates and dimensions, confidence scores in descending order, and class IDs in the expected range. The run ended with `Submission ZIP check passed.`
+E3 close to E1, with a gap of 0.23 percentage points. E1 still had the highest validation mAP50–95, so I kept its `best.pt` checkpoint for the test-challenge predictions. The small gap means this choice reflects the results of these runs.
 
 ## Conclusion and Limitations
 
-Of the changes I tested, increasing the input size had the largest effect. The YOLO26n baseline at 640 pixels reached 17.82% mAP50–95 on validation and 15.15% on test-dev. At the same input size, YOLOv10n scored 17.35% and 14.66%, respectively. The gap between the two versions was small. When I increased the YOLO26n input size to 960 pixels, mAP50–95 rose to 24.95% on validation and 20.26% on test-dev.
+Increasing the input size gave me the clearest improvement. YOLO26n at 960 pixels achieved 24.95% validation mAP50–95 and 20.26% on test-dev, compared with 17.82% and 15.15% at 640 pixels. At the same 640-pixel input size, YOLO26n scored slightly higher than YOLOv10n on both splits. The follow-up experiment at 960 pixels showed that reducing `scale` to `0.25` gave a small increase in validation precision, while mAP50–95 was slightly lower on both splits.
 
-I chose YOLO26n at 960 pixels for the test-challenge because it had the highest validation mAP50–95. The test-dev results also showed a gain in recall, from 30.52% to 37.32%. The larger input took about 1.3 more hours to train, and inference time increased from 2.8 to 4.9 ms per image in my batched Colab T4 evaluation. I considered that extra cost worthwhile because the improvement appeared on both splits.
+I chose YOLO26n at 960 pixels with `scale=0.50` for the test-challenge because it had the highest validation mAP50–95. The test-dev results also showed a gain in recall, from 30.52% to 37.32%. The larger input took about 1.3 more hours to train, and inference time increased from 2.8 to 4.9 ms per image in my batched Colab T4 evaluation. I considered that extra cost worthwhile because the improvement appeared on both splits.
