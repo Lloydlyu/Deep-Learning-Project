@@ -62,6 +62,7 @@ The baseline has about **2.51 million parameters** and was trained on **6,471 im
 | YOLO26n 640 | 0.178250 |
 | **YOLO26n 960** | **0.249517** |
 | YOLOv10n 640 | 0.173495 |
+| YOLO26n with reduced scale augmentation | 0.247187 |
 
 These values come from reevaluating each saved `best.pt` on the validation set. Moving from 640 to 960 improved validation mAP50–95 by **7.13 percentage points**. The [resolution comparison](results/val_resolution_comparison.csv) and [model version comparison](results/val_model_comparison_640.csv) contain the full validation metrics.
 
