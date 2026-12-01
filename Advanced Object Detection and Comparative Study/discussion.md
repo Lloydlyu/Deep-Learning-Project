@@ -139,8 +139,6 @@ The 960 run took about 1.3 hours longer. Its total combines both training sessio
 
 ### Follow-Up Experiment on Scale Augmentation
 
-### Follow-Up Experiment on Scale Augmentation
-
 After testing the 960-pixel input size, I wanted to see whether reducing random scaling during training would help YOLO26n detect more small objects. I kept the same pretrained weights, input size, and training schedule. The only planned change was reducing `scale` from `0.50` in E1 to `0.25` in E3.
 
 | Split | Experiment | Scale | Precision | Recall | mAP50 | mAP50–95 |
@@ -151,6 +149,7 @@ After testing the 960-pixel input size, I wanted to see whether reducing random 
 | Test-dev | E3 – YOLO26n at 960 | 0.25 | 46.50% | 37.31% | 34.89% | 19.83% |
 
 E3 had slightly higher precision on validation, but its recall was lower and its mAP50–95 dropped by 0.23 percentage points. On test-dev, recall was almost identical, while precision fell by 1.04 points and mAP50–95 fell by 0.43 points. The narrower scaling range did not produce the improvement in recall I expected. I kept E1 because it had the higher validation mAP50–95, which was my model selection metric.
+[E3 training settings](results/E3_yolo26n_960_scale025/args.yaml) · [E3 training log](results/E3_yolo26n_960_scale025/results.csv) · [E3 training curves](results/E3_yolo26n_960_scale025/results.png) · [E3 validation metrics](results/E3_yolo26n_960_scale025/val_metrics.csv) · [Four-model test-dev results](results/test_dev_comparison_all_4.csv)
 
 ### Confidence Threshold for E1 Predictions
 
@@ -165,6 +164,8 @@ I used the YOLO26n 960 checkpoint to compare three confidence thresholds on the 
 I chose `0.35` for the E1 prediction examples. Compared with `0.25`, it raised precision by about 10 percentage points while keeping recall above 30%. At `0.55`, precision reached 81.51%, but recall dropped to 20.73%. Since I wanted the examples to show how the model handles small objects in crowded scenes, `0.35` gave a better balance between reducing false detections and keeping useful predictions.
 
 For the test-dev evaluation and test-challenge export, I used the original minimum confidence threshold of `0.001`. On test-dev, this gave all models the same evaluation setting and allowed AP to be calculated over a wider range of confidence scores. For test-challenge, the low cutoff preserved lower-confidence detections for confidence-ranked scoring. Some of those boxes may still match real objects, so filtering them out at `0.35` before scoring could reduce recall.
+
+![E1 predictions on the same three validation images at confidence thresholds of 0.25, 0.35, and 0.55](results/E1_yolo26n_960/val_confidence_examples.png)
 
 ### Conclusion
 
