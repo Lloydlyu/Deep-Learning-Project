@@ -65,6 +65,7 @@ The baseline has about **2.51 million parameters** and was trained on **6,471 im
 | YOLO26n with reduced scale augmentation | 0.247187 |
 
 These values come from reevaluating each saved `best.pt` on the validation set. Moving from 640 to 960 improved validation mAP50–95 by **7.13 percentage points**. The [resolution comparison](results/val_resolution_comparison.csv) and [model version comparison](results/val_model_comparison_640.csv) contain the full validation metrics.
+[E3 validation metrics](results/E3_yolo26n_960_scale025/val_metrics.csv)
 
 ### 4.3 Held-Out Test-Dev Results
 
@@ -74,10 +75,10 @@ These values come from reevaluating each saved `best.pt` on the validation set. 
 | **E1** | **YOLO26n** | **960** | **0.4754** | **0.3732** | **0.3580** | **0.2026** | **4.9** |
 | E2 | YOLOv10n | 640 | 0.3742 | 0.2969 | 0.2628 | 0.1466 | 2.7 |
 | E3 | YOLO26n with reduced scale augmentation | 960 | 0.4650 | 0.3731 | 0.3489 | 0.1983 | 4.8 |
+[Download the four-model test-dev results](results/test_dev_comparison_all_4.csv)
 
 On test-dev, YOLO26n at 960 improved mAP50–95 by **5.11 percentage points** and recall by **6.80 percentage points** over the 640 baseline. At 640, YOLO26n led YOLOv10n by **0.49 percentage points** in mAP50–95. The version comparison uses one run per configuration with a single seed.
 
-The higher resolution increased model inference time from **2.8 to 4.9 ms per image** in the T4 evaluation log. The [runtime table](results/test_dev_runtime.csv) records preprocessing and postprocessing separately. The measured accuracy and recall gains justified choosing the higher-resolution configuration for the Challenge.
 
 The [per-class results](results/test_dev_per_class.csv) show that pedestrian AP50–95 increased from **0.0838 to 0.131**, and bicycle AP50–95 increased from **0.0251 to 0.0551**. These are class-level results. AP by object size was outside the scope of this experiment.
 
