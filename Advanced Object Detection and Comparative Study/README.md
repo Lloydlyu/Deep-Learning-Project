@@ -67,11 +67,12 @@ These values come from reevaluating each saved `best.pt` on the validation set. 
 
 ### 4.3 Held-Out Test-Dev Results
 
-| Model | Precision | Recall | mAP50 | mAP50–95 | T4 inference (ms/image) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| YOLO26n 640 | 0.3956 | 0.3052 | 0.2738 | 0.1515 | 2.8 |
-| **YOLO26n 960** | **0.4754** | **0.3732** | **0.3580** | **0.2026** | 4.9 |
-| YOLOv10n 640 | 0.3742 | 0.2969 | 0.2628 | 0.1466 | 2.7 |
+| Experiment | Model | Input size | Precision | Recall | mAP50 | mAP50–95 | T4 inference (ms/image) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| E0 | YOLO26n baseline | 640 | 0.3956 | 0.3052 | 0.2738 | 0.1515 | 2.8 |
+| **E1** | **YOLO26n** | **960** | **0.4754** | **0.3732** | **0.3580** | **0.2026** | **4.9** |
+| E2 | YOLOv10n | 640 | 0.3742 | 0.2969 | 0.2628 | 0.1466 | 2.7 |
+| E3 | YOLO26n with reduced scale augmentation | 960 | 0.4650 | 0.3731 | 0.3489 | 0.1983 | 4.8 |
 
 On test-dev, YOLO26n at 960 improved mAP50–95 by **5.11 percentage points** and recall by **6.80 percentage points** over the 640 baseline. At 640, YOLO26n led YOLOv10n by **0.49 percentage points** in mAP50–95. The version comparison uses one run per configuration with a single seed.
 
