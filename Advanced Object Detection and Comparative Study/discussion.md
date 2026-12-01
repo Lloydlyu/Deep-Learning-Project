@@ -137,6 +137,31 @@ The improvement on validation carried over to test-dev. The 960 model gained **5
 
 The 960 run took about 1.3 hours longer. Its total combines both training sessions and excludes the time between them. The per-image timings are from the inference stage of the batched test-dev evaluation and exclude preprocessing and postprocessing. [640 training log](results/E0_yolo26n_640/results.csv) · [960 training log](results/E1_yolo26n_960/results.csv) · [Test-dev timings](results/test_dev_runtime.csv)
 
+### Follow-Up Experiment on Scale Augmentation
+
+After testing the 960-pixel input size, I ran a second experiment to see whether reducing random scaling during training could help the model detect small objects. I kept YOLO26n, the 960-pixel input size, and the same training setup. The only planned change was reducing `scale` from `0.50` in E1 to `0.25` in E3.
+
+| Test-dev experiment | Scale | Precision | Recall | mAP50 | mAP50–95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| E1 – YOLO26n at 960 | 0.50 | 47.54% | 37.32% | 35.80% | 20.26% |
+| E3 – YOLO26n at 960 with reduced scaling | 0.25 | 46.50% | 37.31% | 34.89% | 19.83% |
+
+I expected E3 to miss fewer objects because the narrower scaling range reduced how much small objects could shrink during training. On test-dev, recall was almost identical, while precision dropped by 1.04 percentage points and mAP50–95 dropped by 0.43 points. In this run, reducing the scaling range gave no clear benefit. The difference in mAP50–95 was small, and I trained each configuration once, so the result could vary across runs.
+
+### Confidence Threshold for E1 Predictions
+
+I used the YOLO26n 960 checkpoint to compare three confidence thresholds on the validation set. The table shows the mean precision and recall from the validation curves at each threshold.
+
+| Confidence threshold | Precision | Recall |
+| ---: | ---: | ---: |
+| 0.25 | 57.36% | 39.06% |
+| 0.35 | 67.53% | 32.22% |
+| 0.55 | 81.51% | 20.73% |
+
+I chose `0.35` for the E1 prediction examples. Compared with `0.25`, it raised precision by about 10 percentage points while keeping recall above 30%. At `0.55`, precision reached 81.51%, but recall dropped to 20.73%. Since I wanted the examples to show how the model handles small objects in crowded scenes, `0.35` gave a better balance between reducing false detections and keeping useful predictions.
+
+For the test-dev evaluation and test-challenge export, I used the original minimum confidence threshold of `0.001`. On test-dev, this gave all models the same evaluation setting and allowed AP to be calculated over a wider range of confidence scores. For test-challenge, the low cutoff preserved lower-confidence detections for confidence-ranked scoring. Some of those boxes may still match real objects, so filtering them out at `0.35` before scoring could reduce recall.
+
 ### Conclusion
 
 I selected YOLO26n at 960 pixels for the test-challenge because it had the highest validation mAP50–95 of my runs. The test-dev results gave me more confidence in that choice because both recall and mAP50–95 improved on a separate split. For this project, I considered the accuracy gain worth the extra training and inference time.
