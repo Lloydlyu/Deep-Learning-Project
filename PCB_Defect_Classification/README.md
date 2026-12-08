@@ -1,4 +1,4 @@
-# PCB Defect Crop Classification with CNNs
+# PCB Defect Classification with CNNs
 
 **Jiarun Lyu · CMPE 401: Deep Learning for Engineers · University of British Columbia, Okanagan**
 
