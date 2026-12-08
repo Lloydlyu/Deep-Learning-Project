@@ -24,16 +24,21 @@ DeepPCB contains 1,500 pairs of aligned reference and inspected image tiles. I u
 
 I expanded each box by 16 pixels on all sides, clipped it to the tile boundaries, and saved the RGB crop as a PNG. The data loader resizes crops to `128 × 128` with bilinear interpolation and converts them to tensors. The six `ImageFolder` classes, in model output order, are **Copper** (spurious copper), **Mousebite**, **Open**, **Pin-hole**, **Short**, and **Spur**. That order also determines the confusion-matrix axes.
 
-## Run the notebook in Google Colab
+## Notebook walkthrough and usage
 
-The runnable source is the final `PCB Defect Classification.ipynb`. Use the version that contains the four-layer `BasicCNN`, **Save Weights**, and **Test**. The PDF export records the code and outputs for reference.
+Open the final `PCB Defect Classification.ipynb` in [Google Colab](https://colab.research.google.com/). Use the version with the four-layer `BasicCNN`, **Save Weights**, and **Test**. Select a GPU under **Runtime → Change runtime type** for training. The notebook also supports CPU and uses PyTorch, torchvision, scikit-learn, NumPy, pandas, Pillow, Matplotlib, seaborn, and OpenCV.
 
-1. Open the `.ipynb` in [Google Colab](https://colab.research.google.com/). Select a GPU under **Runtime → Change runtime type**. The notebook uses PyTorch, torchvision, scikit-learn, NumPy, pandas, Pillow, Matplotlib, seaborn, and OpenCV. The model code also selects CPU when CUDA is unavailable.
-2. Run **Import Libraries and data**, including the cell that clones DeepPCB to `/content/DeepPCB`, then run **Count Images** to set `pcb_data_path`. The split files are `/content/DeepPCB/PCBData/trainval.txt` and `/content/DeepPCB/PCBData/test.txt`.
-3. Run **Train/Test Split**, **Read and count Annotatation**, **Batch Cropping**, and **3. Train/Validation/Test** in order. These cells create `/content/PCB_Classification/{train,validation,test}/<class>/`. Under **PyTorch Dataset and Load Data**, confirm the crop counts above and the six-class mapping before training. Use a fresh runtime when rebuilding with different split or crop settings so previously written crops cannot carry over.
-4. Run **Basic CNN Model Design** and confirm that `BasicCNN` has **228,966** trainable parameters. Run the optimizer setup and training loop in **5. Basic CNN**. E10 uses Adam (`lr=0.001`), cross-entropy, batch size `32`, and `10` epochs. For a fresh run, recreate the model and optimizer before starting the loop.
-5. Run **Save Weights** and its ZIP download cell. The notebook writes `E10_last_epoch.pth`, the epoch history, configuration, and validation metrics under `/content/E10_results/<timestamp>/`. Run this exporter before any cell that reads `save_dir`. The **Save total learning curve figure** section can be skipped for an E10-only run.
-6. Run **Test** with the trained model still in memory. It evaluates the official test crops in dataset order. Run the two export cells immediately afterward to save `E10_test_metrics.csv`, `E10_test_per_class_metrics.csv`, and `E10_test_confusion_matrix.pdf`. In the matrix, rows are true classes and columns are predicted classes.
+### Train and test E10 from scratch
+
+1. **Download and inspect the dataset.** Run **Import Libraries and data** to clone DeepPCB to `/content/DeepPCB`, then run **Count Images** to set `pcb_data_path` to its `PCBData` directory. The image preview cells display aligned reference and inspected tiles for orientation.
+2. **Read the split files and annotations.** **Train/Test Split** reads `trainval.txt` and `test.txt` into `train_samples` and `test_samples`. Each entry pairs the inspected image path with its annotation file. **Read and count Annotatation** defines the annotation ID-to-name mapping and counts defects by class. The visualization cells draw annotated boxes and preview a crop so readers can inspect the inputs to the classifier.
+3. **Split the tiles and write the crops.** **Batch Cropping** uses seed `42` to divide the 1,000 training tiles into training and validation, and retains the 500 official test tiles. **3. Train/Validation/Test** calls `crop_dataset` for each partition. For each annotation, it expands the box by 16 pixels, clips it to the inspected tile, and writes a PNG under `/content/PCB_Classification/{train,validation,test}/<class>/`. Use a fresh runtime when changing split or crop settings so old PNGs cannot carry over.
+4. **Build the datasets and data loaders.** **PyTorch Dataset and Load Data** uses `ImageFolder` to load the three crop folders and `transform` to resize each crop to `128 × 128` and convert it to a tensor. Check for 5,514 training, 1,359 validation, and 3,140 test crops, and confirm that the datasets share the same class mapping. The training loader shuffles samples. The validation and test loaders preserve their order. A batch of 32 images has shape `[32, 3, 128, 128]`.
+5. **Define and train the CNN.** **Basic CNN Model Design** builds `BasicCNN`, moves it to CUDA or CPU, and checks that a batch produces six logits per image. E10 has 228,966 trainable parameters. In **5. Basic CNN**, the training loop uses cross-entropy and Adam (`lr=0.001`) to update the weights for 10 epochs with batch size `32`. At the end of each epoch, the validation loop switches to `model.eval()` and computes loss and accuracy without updating the weights. The two loops record per-epoch loss and accuracy for **Learning Curves**. Recreate both the model and optimizer before starting a fresh training run.
+6. **Export the checkpoint and validation results.** **Save Weights** checks the model and training settings, evaluates the final E10 weights on the validation loader, and writes `E10_last_epoch.pth`, `epoch_results.csv`, `parameters.json`, and the validation summaries to `/content/E10_results/<timestamp>/`. Run the ZIP download cell to keep those outputs. Run **Save Weights** before the helper cell that reads `save_dir / "epoch_results.csv"`. The **Save total learning curve figure** section reads saved histories for the E0–E10 comparison and is optional for an E10-only run.
+7. **Evaluate the official test split.** Run **Test** after training or restoring E10. It uses the current `model` and a test loader with `shuffle=False`. Each crop receives the class with the highest logit. `y_true` and `y_pred` store the ground-truth and predicted class indices in matching order. The cell computes accuracy, macro-F1, and a confusion matrix. Run the next two export cells to save `E10_test_metrics.csv`, `E10_test_per_class_metrics.csv`, and `E10_test_confusion_matrix.pdf`. In the matrix, rows are true classes and columns are predicted classes.
+
+For the full validation sweep, follow [Reproduce the comparison](#reproduce-the-comparison) after preparing the datasets.
 
 ### Evaluate the archived E10 weights
 
@@ -50,6 +55,26 @@ model.to(device)
 ```
 
 The **Test** cell uses `test_model = model`, so it will evaluate the restored weights. A fresh training run follows the same protocol. The data split is seeded, while the training initialization and minibatch order can vary.
+
+### Predict the class of a single crop
+
+After training E10 or restoring its weights, reuse the notebook’s `transform` and class order. This example reads the first prepared test crop. To classify your own image, set `crop_path` to an image that already contains one cropped defect region.
+
+```python
+from PIL import Image
+
+crop_path = test_dataset.samples[0][0]
+model_device = next(model.parameters()).device
+
+with Image.open(crop_path) as image:
+    batch = transform(image.convert("RGB")).unsqueeze(0).to(model_device)
+
+model.eval()
+with torch.inference_mode():
+    class_index = model(batch).argmax(dim=1).item()
+
+print(test_dataset.classes[class_index])
+```
 
 ## CNN design and E0–E10 experiments
 
