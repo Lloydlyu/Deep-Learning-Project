@@ -1,0 +1,79 @@
+{
+  "model_name": "E1 (Add a Third Convolutional Layer)",
+  "input_channels": 3,
+  "conv_channels": [
+    16,
+    32,
+    64
+  ],
+  "conv_kernel_size": 3,
+  "conv_stride": 1,
+  "conv_padding": 1,
+  "conv_bias": true,
+  "activation": "ReLU",
+  "pooling": "MaxPool2d",
+  "pool_kernel_size": 2,
+  "pool_stride": 2,
+  "adaptive_avg_pool_output": [
+    4,
+    4
+  ],
+  "classifier_hidden_units": 64,
+  "num_classes": 6,
+  "dropout": null,
+  "batch_normalization": false,
+  "input_image_size": [
+    128,
+    128
+  ],
+  "crop_padding": 16,
+  "image_mode": "RGB",
+  "preprocessing": "Compose(\n    Resize(size=(128, 128), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n)",
+  "data_augmentation": false,
+  "train_validation_split": [
+    0.8,
+    0.2
+  ],
+  "split_random_seed": 42,
+  "training_random_seed": "原代码没有固定 PyTorch 训练随机种子",
+  "optimizer": "Adam",
+  "optimizer_parameter_groups": [
+    {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": false
+    }
+  ],
+  "loss_function": "CrossEntropyLoss()",
+  "configured_epochs": 10,
+  "completed_epochs": 10,
+  "train_batch_size": 32,
+  "validation_batch_size": 32,
+  "train_samples": 5514,
+  "validation_samples": 1359,
+  "test_samples": 3140,
+  "class_to_idx": {
+    "Copper": 0,
+    "Mousebite": 1,
+    "Open": 2,
+    "Pin-hole": 3,
+    "Short": 4,
+    "Spur": 5
+  },
+  "total_parameters": 89574,
+  "trainable_parameters": 89574,
+  "device": "cuda:0",
+  "pytorch_version": "2.14.1+cu130",
+  "evaluated_checkpoint": "当前内存中的模型；正常顺序运行时为最后一个 epoch"
+}

@@ -1,0 +1,7 @@
+True class,Copper,Mousebite,Open,Pin-hole,Short,Spur
+Copper,202,0,0,1,1,2
+Mousebite,0,233,15,2,1,7
+Open,0,10,241,4,3,1
+Pin-hole,2,2,1,200,0,1
+Short,1,1,14,2,173,7
+Spur,1,11,3,1,10,206
