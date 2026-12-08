@@ -146,8 +146,7 @@ I evaluated the final E10 weights on 3,140 test crops. Macro-F1 gives each of th
 | [E0](results/validation/E0/) · [E1](results/validation/E1/) · [E2](results/validation/E2/) · [E3](results/validation/E3/) · [E4](results/validation/E4/) · [E5](results/validation/E5/) · [E6](results/validation/E6/) · [E7](results/validation/E7/) · [E8](results/validation/E8/) · [E9](results/validation/E9/) · [E10](results/validation/E10/) | Per-run `parameters.json`, `epoch_results.csv`, validation summaries, and confusion matrices |
 | [`E10_last_epoch.pth`](results/validation/E10/E10_last_epoch.pth) | Optional archived weights for the selected E10 run |
 | [`results/test/`](results/test/) | Final E10 [test metrics CSV](results/test/E10_test_metrics.csv), [per-class metrics CSV](results/test/E10_test_per_class_metrics.csv), and [confusion matrix PDF](results/test/E10_test_confusion_matrix.pdf) |
-| `results/figures/` | Combined learning curves and representative test errors traced to their source tiles |
-| `report/CMPE401_IEEE_Report.pdf` | Full experimental protocol, analysis, and references |
+| `results/figures/` | [Combined learning curves](results/figures/learning_curves_e0_e10.png) and [representative test errors](results/figures/source_errors.pdf) traced to their source tiles |
 
 The paths above describe how to arrange the notebook and exports in the repository. The crop dataset is generated from the upstream DeepPCB download. The Colab instructions provide a training path if the checkpoint is unavailable.
 
